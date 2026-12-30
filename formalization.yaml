@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ntp2 incompatible invariant types"
+  description: >-
+    A countable model of a complete ℵ₀-categorical NTP₂ theory in a finite relational
+    language has a family of global coheirs indexed by all subsets of
+    Cantor space. They have the same Morley sequence type over the model
+    and are pairwise incompatible, answering Simon's Question 2.6.
+  authors: ["Artem Chernikov"]
+  responsible_maintainers: ["Artem Chernikov"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03B35"]
+
+sources:
+  - title: "Incompatible invariant types with the same Morley sequence type"
+    type: paper
+    relationship: formalizes
+    id: "sha256:85b9614df87cdc5a80b98d6783c0406d007e1ea06b6cc4798886a427670e684e"
+    location: "Theorem 1.1, draft of December 30, 2026"
+    note: "The digest identifies the LaTeX source of the unbylined draft."
+  - title: "On amalgamation in NTP₂ theories and generically simple generics"
+    authors: ["Pierre Simon"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1708.00182"
+    location: "Definition 2.5 and Question 2.6"
+  - title: "Theories without the tree property of the second kind"
+    authors: ["Artem Chernikov"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1204.0832"
+    location: "Theorem 2.5"
+
+status:
+  scope: >-
+    The comparison covers Theorem 1.1. It includes ℵ₀-categoricity and NTP₂ for the complete
+    theory, finite satisfiability and invariance of the coheirs,
+    injectivity on a common elementary extension, existence and agreement
+    of finite Morley sequences, and the uniform obstruction to compatibility
+    for every pair of distinct indices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, Lake, Comparator and shell tools"
+      prompting_notes: >-
+        Check the mathematical draft and formalize its main theorem
+        for a GitHub repository intended for later Palomar submission.
+  notes: >-
+    The draft acknowledges assistance from ChatGPT and Codex.
+    Codex developed the Lean construction and proofs, wrote the
+    comparison statement and ran local checks. The proof counts
+    refer to the solution. The separate challenge has one placeholder.
+
+fidelity:
+  divergences: >-
+    Mathlib's single-sorted language uses predicates for the three
+    sorts. The explicit countable model uses finitely supported
+    functions on the rationals. A finite diagram argument proves
+    preservation of all formulas. A finite rectangle argument proves
+    NTP₂ without assuming general results about burden. The target
+    ranges over models and tuple domains in Type 0. The solution also
+    proves the NTP₂ transfer for larger model universes.
+    An ultrafilter on the base specifies a global type by its complete
+    restrictions over elementary extensions. All finite restrictions
+    determine the Morley sequence type. For each pair the order of the
+    two coheirs may be exchanged. Every joint placement preserving the
+    two marginal types admits a further elementary extension in which
+    the conjunction implies a single formula with pairwise inconsistent
+    instances along an indiscernible sequence over the base.
+    The target omits separate statements of quantifier elimination,
+    the general cardinal upper bound and Simon's definition of compatibility.
+    The separate strengthening in Section 5 about heirs of finite Morley
+    powers is outside the scope of this formalization.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Codex compared the theorem with the draft and ran local proof
+    and metadata checks. Human review and registry verification are pending.
+
+alignment:
+  namespace: Simon
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Simon.incompatible_invariant_types"
+      module: "Solution"
+      status: proved
+      note: >-
+        A family of 2^(2^ℵ₀) pairwise incompatible global one-types
+        finitely satisfiable in a countable model of an ℵ₀-categorical NTP₂ theory
+        in a finite language has a common Morley sequence type over the model.
